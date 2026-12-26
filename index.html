@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CH CANOPY TRADING</title>
+<meta name="description" content="Canopy, peralatan kenduri dan barangan rumah. Pilih produk dan tempah melalui WhatsApp.">
+<meta name="theme-color" content="#2f6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CH CANOPY">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <img src="icons/icon-192.png" alt="" width="40" height="40"><b>CH CANOPY TRADING</b>
+  <button id="openCart">Troli (<span id="count">0</span>)</button>
+</div></header>
+<p id="offline" class="strip" hidden>Tiada internet. Anda masih boleh melihat produk yang telah disimpan dan mengisi troli.</p>
+<main class="wrap">
+  <section class="hero">
+    <div id="cuti" class="cuti" hidden><b>Kedai ditutup sementara</b> 25 – 27 Disember 2026. Buka semula Isnin, 28 Disember 2026.</div>
+    <h1>Canopy dan barangan rumah pilihan.</h1>
+    <p>Terima kasih kerana berminat dengan produk kami. <span id="ship"></span></p>
+    <button id="install" hidden>Pasang aplikasi</button>
+  </section>
+  <details class="cara"><summary>Cara tempah</summary><ol>
+    <li>Pilih produk, warna dan kuantiti, kemudian tekan <b>Tambah</b>.</li>
+    <li>Buka <b>Troli</b> dan isi butiran penerima.</li>
+    <li>Tekan <b>Hantar ke WhatsApp</b>. Mesej tempahan siap tersedia.</li>
+    <li>Tunggu pengesahan stok, kemudian buat bayaran dan hantar bukti bayaran.</li>
+    <li>Tempahan RM150 ke atas mendapat kod diskaun 3% untuk tempahan seterusnya (sah 30 hari, tidak termasuk barang promosi dan set kombo).</li>
+  </ol></details>
+  <nav id="tabs" class="chips" aria-label="Jenis"></nav>
+  <div class="find"><input id="cari" type="search" placeholder="Cari produk atau kod" aria-label="Cari produk" autocomplete="off"><select id="cat" aria-label="Kategori"></select></div>
+  <div id="grid" class="grid"></div>
+  <p id="nada" hidden>Tiada produk dijumpai. Sila cuba kata kunci lain.</p>
+  <button id="more" class="ghost" hidden></button>
+  <footer>CH CANOPY TRADING. Harga dikemas kini <span id="upd"></span>. Stok disahkan melalui WhatsApp.</footer>
+</main>
+
+<dialog id="prod" aria-label="Butiran produk"></dialog>
+
+<dialog id="cart" aria-label="Troli">
+  <div class="head"><h2>Troli anda</h2><button class="ghost" data-close>Tutup</button></div>
+  <div id="lines"></div>
+  <div class="code"><input id="kod" placeholder="Kod diskaun 3% atau kod tebus mata" aria-label="Kod diskaun" autocomplete="off" autocapitalize="characters"><button id="guna" class="ghost">Guna</button></div>
+  <p id="kodmsg" role="status"></p>
+  <div id="sum"></div>
+  <p id="baru" class="note" hidden></p>
+  <p class="note">Sebelum membuat pembayaran, sila hubungi kami melalui WhatsApp untuk pengesahan tempahan terlebih dahulu. Jika tiada respon daripada kami, anda boleh terus membuat pembayaran ke akaun Maybank 560193078809 (CH CANOPY TRADING) dan hantar bukti bayaran melalui WhatsApp.</p>
+  <label for="butiran">Butiran penerima</label>
+  <textarea id="butiran" rows="5" placeholder="Nama penerima&#10;No. telefon&#10;Alamat penuh&#10;Kaedah penghantaran (Box Express / PBX Express)"></textarea>
+  <p id="err" class="err" role="alert"></p>
+  <button id="wa" class="wide">Hantar ke WhatsApp</button>
+  <button id="pdf" class="wide ghost">Simpan atau kongsi PDF tempahan</button>
+  <button id="kosong" class="wide ghost">Kosongkan troli</button>
+</dialog>
+
+<dialog id="how" aria-label="Cara pasang">
+  <div class="head"><h2>Pasang aplikasi</h2><button class="ghost" data-close>Tutup</button></div>
+  <div id="howtx"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
